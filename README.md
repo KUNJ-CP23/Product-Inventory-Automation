@@ -1,215 +1,311 @@
-Product Inventory Automation
+# 📦 Product Inventory Automation
 
-1. Project Overview
+A Python-based automation tool for intelligent product matching, Excel catalogue updates, and inventory management.
 
-Product Inventory Automation is a Python-based application designed to automate product catalogue updates using data received from a farmer extract Excel file.
+---
 
-The application compares product names from two Excel files, identifies matching products, updates their prices and stock quantities, and generates reports for unmatched products and products requiring manual verification.
+## 📌 Project Overview
 
-The objective is to reduce manual Excel work, improve data consistency, and make the inventory update process reusable.
+Product Inventory Automation automates the process of updating an existing product catalogue using data received from a separate farmer extract Excel file.
 
-2. Problem Statement
+The application identifies matching products despite differences in product names, updates product prices and stock quantities, and generates detailed Excel reports.
 
-The company maintains an existing product catalogue containing product details, prices, and stock quantities.
+It uses **Pandas, OpenPyXL, and RapidFuzz** to simplify Excel processing and product matching while keeping uncertain matches separate for manual verification.
 
-Farmers provide a separate Excel file containing updated product prices and delivered quantities. However, product names may differ between the two files because of spelling variations, different wording, or differences in word order.
+---
 
-Manually identifying and updating these records can be time-consuming and may lead to errors.
+## ✨ Key Features
 
-This project automates the matching, updating, and reporting process while keeping uncertain matches separate for manual verification.
+- **Excel Data Processing:** Reads and processes multiple Excel files.
+- **Intelligent Product Matching:** Uses fuzzy string matching to identify potential product matches.
+- **Verified Product Mapping:** Uses manually verified mappings for confirmed products.
+- **Manual Review:** Separates uncertain matches for human verification.
+- **Inventory Updates:** Updates Sale Price, MRP, and Stock Quantity.
+- **Data Validation:** Validates price and stock values before updating.
+- **Automated Reporting:** Generates updated Excel files and matching reports.
+- **Data Integrity:** Preserves unrelated catalogue fields.
 
-3. Technologies Used
+---
 
-* Python 3.9
-* Pandas – Excel data handling and processing
-* OpenPyXL – Reading and writing Excel files
-* RapidFuzz – Fuzzy string matching
-* VS Code – Development environment
-* Git and GitHub – Version control
+## 🛠️ Tech Stack
 
-4. Key Features
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Pandas | Data processing and manipulation |
+| OpenPyXL | Excel file handling |
+| RapidFuzz | Fuzzy string matching |
+| Git | Version control |
+| GitHub | Source code hosting |
 
-* Reads the farmer extract and existing product catalogue.
-* Normalizes product names before comparison.
-* Uses manually verified mappings for confirmed products.
-* Uses fuzzy matching to suggest possible matches.
-* Separates products into confirmed matches, manual review, and unmatched categories.
-* Updates Sale Price and MRP for confirmed products.
-* Adds delivered pack counts to existing stock.
-* Validates important price and stock values before updating.
-* Preserves unrelated catalogue data fields.
-* Generates Excel reports containing matching results and update details.
+---
 
-5. Product Matching Approach
+## 📂 Project Structure
 
-The application follows a three-category matching approach.
+```text
+Product-Inventory-Automation/
+│
+├── src/
+│   ├── main.py                 # Application entry point
+│   ├── data_processing.py      # Excel file reading
+│   ├── product_matching.py     # Product matching logic
+│   ├── excel_updater.py        # Catalogue update operations
+│   └── report_generator.py     # Excel report generation
+│
+├── tests/
+│   ├── test_data.py            # Data processing tests
+│   ├── test_matching.py        # Product matching tests
+│   └── test_updater.py         # Catalogue update tests
+│
+├── experiments/
+│   ├── advanced_matching.py
+│   ├── preview_matching.py
+│   └── product_audit.py
+│
+├── requirements.txt            # Project dependencies
+├── .gitignore                  # Git excluded files
+└── README.md                   # Project documentation
+```
 
-A. Confirmed Matches
+**Note:** The `input/`, `output/`, and `venv/` directories are maintained locally and excluded from version control.
 
-Products with verified mappings are approved for automatic updates.
+---
 
-B. Manual Review
+## ⚙️ How It Works
 
-RapidFuzz compares product names and identifies possible catalogue matches.
+The application follows a structured workflow to automate product catalogue updates.
 
-These suggestions are not automatically approved. They are included in a separate report for manual verification.
+### Step 1: Data Extraction
 
-C. Unmatched Products
+- Read the existing Product Catalogue Excel file.
+- Read the Farmer Extract Excel file.
+- Load both datasets using Pandas.
 
-Products without suitable suggestions are listed separately.
+### Step 2: Product Matching
 
-This approach reduces the risk of incorrect catalogue updates caused by relying entirely on similarity scores.
+- Normalize product names for consistent comparison.
+- Identify predefined, manually verified product mappings.
+- Use RapidFuzz to identify potential matches.
+- Classify products into three categories:
 
-6. Excel Update Logic
+| Category | Description |
+|---|---|
+| Confirmed Matches | Verified products eligible for automatic updates |
+| Manual Review | Potential matches requiring human verification |
+| Unmatched | Products without suitable catalogue matches |
+
+### Step 3: Data Validation
+
+- Validate product records before updating.
+- Check price and stock values.
+- Ensure confirmed product mappings identify unique records.
+
+### Step 4: Catalogue Updating
 
 For confirmed products, the application performs the following operations:
 
-* Sale Price: Replaced with the Sale Price from the farmer extract.
-* MRP: Replaced with the MRP from the farmer extract.
-* Stock: Existing stock is increased by the delivered pack count.
+| Catalogue Field | Update Operation |
+|---|---|
+| Sale Price | Replace with Farmer Extract Sale Price |
+| MRP | Replace with Farmer Extract MRP |
+| Stock | Add Delivered Pack Count to Existing Stock |
 
-Stock calculation:
+**Stock Calculation:**
 
-Updated Stock = Existing Stock + Delivered Pack Count
+`Updated Stock = Existing Stock + Delivered Pack Count`
 
-The delivered pack count is used to align the stock update with the catalogue’s product-pack variant. This assumes that the pack count represents the inventory units tracked by the catalogue.
+### Step 5: Report Generation
 
-Products requiring manual verification or classified as unmatched are not updated.
+- Generate the updated product catalogue.
+- Generate a separate matching report.
+- Include confirmed matches, manual-review suggestions, unmatched products, and update details.
 
-7. Project Structure
+---
 
-Product_Inventory_Automation/
-│
-├── input/
-│   ├── Product Details XL.xls
-│   └── Farmer Extract XL.xls
-│
-├── output/
-│   ├── Updated_Product_Details.xlsx
-│   └── Matching_Report.xlsx
-│
-├── src/
-│   ├── main.py
-│   ├── data_processing.py
-│   ├── product_matching.py
-│   ├── excel_updater.py
-│   ├── report_generator.py
-│   ├── test_data.py
-│   ├── preview_matching.py
-│   ├── advanced_matching.py
-│   ├── product_audit.py
-│   ├── test_matching.py
-│   └── test_updater.py
-│
-├── requirements.txt
-├── .gitignore
-└── README.md
+## 📊 Execution Results
 
-8. Installation and Setup
+The application was tested using the following sample dataset:
 
-Prerequisites
+| Dataset | Total Records |
+|---|---:|
+| Farmer Extract | 9 |
+| Product Catalogue | 814 |
 
-* Python 3.9 or later
-* pip
-* Git
+### Product Matching Summary
 
-Step 1: Clone the repository
+| Matching Category | Products |
+|---|---:|
+| Confirmed Matches | 4 |
+| Manual Review | 3 |
+| Unmatched Products | 2 |
+| **Total Processed** | **9** |
 
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd Product_Inventory_Automation
+### Catalogue Update Summary
 
-Step 2: Create a virtual environment
+| Operation | Result |
+|---|---|
+| Sale Price Updates | Successful |
+| MRP Updates | Successful |
+| Stock Calculations | Passed |
+| Unrelated Column Preservation | Passed |
+| Total Products Updated | 4 |
 
-python3 -m venv venv
+All four confirmed products were successfully updated. Products requiring manual verification and unmatched products were excluded from automatic updates.
 
-Step 3: Activate the virtual environment
+---
 
-For macOS/Linux:
+## 📁 Generated Outputs
 
-source venv/bin/activate
+The application generates two Excel files inside the `output/` directory.
 
-For Windows:
+### 1. Updated_Product_Details.xlsx
 
-venv\Scripts\activate
+Contains the updated product catalogue with revised Sale Price, MRP, and Stock values for confirmed products.
 
-Step 4: Install dependencies
-
-pip install -r requirements.txt
-
-Step 5: Add input files
-
-Place the two required Excel files inside the input/ folder:
-
-* Product Details XL.xls
-* Farmer Extract XL.xls
-
-Step 6: Run the automation
-
-python src/main.py
-
-9. Generated Outputs
-
-The application generates two Excel files inside the output/ directory.
-
-Updated_Product_Details.xlsx
-
-Contains the updated product catalogue with confirmed product updates.
-
-Matching_Report.xlsx
+### 2. Matching_Report.xlsx
 
 Contains five worksheets:
 
-1. Summary – Overall matching and update counts.
-2. Matched Products – Confirmed product mappings.
-3. Manual Review – Suggested matches requiring verification.
-4. Unmatched Products – Products without suitable matches.
-5. Update Details – Previous and updated prices and stock values.
+| Worksheet | Description |
+|---|---|
+| Summary | Overall matching and update statistics |
+| Matched Products | Confirmed product mappings |
+| Manual Review | Potential matches requiring verification |
+| Unmatched Products | Products without suitable matches |
+| Update Details | Previous and updated prices and stock values |
 
-10. Validation and Testing
+---
 
-The project includes separate scripts for testing the matching and updating logic.
+## 🚀 Installation & Setup
 
-Run matching tests:
+### Prerequisites
 
-python src/test_matching.py
+- Python 3.9 or later
+- Git
+- VS Code (recommended)
 
-Run catalogue update tests:
+### Step 1: Clone the Repository
 
-python src/test_updater.py
+```bash
+git clone https://github.com/KUNJ-CP23/Product-Inventory-Automation.git
+cd Product-Inventory-Automation
+```
 
-The update tests verify stock calculations and check that unrelated catalogue columns remain unchanged.
+### Step 2: Create a Virtual Environment
 
-11. Current Test Results
+```bash
+python3 -m venv venv
+```
 
-The current sample dataset contains:
+### Step 3: Activate the Virtual Environment
 
-* Farmer Extract: 9 products
-* Product Catalogue: 814 products
+**macOS / Linux**
 
-The latest execution produced:
+```bash
+source venv/bin/activate
+```
 
-Result	Count
-Confirmed Matches	4
-Manual Review	3
-Unmatched Products	2
-Successfully Updated	4
+**Windows**
 
-All 9 farmer products were classified into one of the three matching categories.
+```bash
+venv\Scripts\activate
+```
 
-12. Important Notes and Limitations
+### Step 4: Install Dependencies
 
-* Manual-review suggestions must be verified before being approved.
-* Product similarity alone does not guarantee that product variants or units are equivalent.
-* Confirmed mappings should be reviewed when the catalogue changes.
-* The current stock calculation assumes that delivered pack counts correspond to the catalogue’s stock unit.
-* The output is generated as a new Excel workbook; original workbook formatting and unsupported Excel features may not be retained.
-* Original company input files should not be committed to a public GitHub repository.
+```bash
+pip install -r requirements.txt
+```
 
-13. Future Improvements
+### Step 5: Add Input Excel Files
 
-* Improve product matching using unit, category, and pack-size validation.
-* Add configurable matching thresholds.
-* Support automatic detection of new input files.
-* Add more comprehensive automated tests.
-* Improve Excel report formatting.
-* Add logging and error-handling enhancements.
+Create an `input/` directory in the project root and place both required Excel files inside it.
+
+```text
+input/
+├── Farmer Extract XL.xls
+└── Product Details XL.xls
+```
+
+### Step 6: Run the Application
+
+Execute the following command from the project root:
+
+```bash
+python src/main.py
+```
+
+The generated Excel reports will be saved in the `output/` directory.
+
+---
+
+## 🧪 Testing
+
+The project includes separate scripts to validate product matching and catalogue updating operations.
+
+### Run Product Matching Tests
+
+```bash
+python tests/test_matching.py
+```
+
+Validates:
+
+- Confirmed product mappings.
+- Manual-review classification.
+- Unmatched product classification.
+- Total product classification.
+
+### Run Excel Update Tests
+
+```bash
+python tests/test_updater.py
+```
+
+Validates:
+
+- Correct Sale Price and MRP updates.
+- Stock calculations.
+- Successful updates of confirmed products.
+- Preservation of unrelated catalogue columns.
+
+---
+
+## ⚠️ Important Considerations
+
+- Fuzzy matching suggestions are not automatically approved.
+- Products requiring manual verification are excluded from automatic updates.
+- Product mappings should be reviewed whenever the catalogue changes.
+- Stock calculations assume delivered pack counts correspond to the catalogue's stock unit.
+- Product variants, units, and pack sizes should be verified before approving new mappings.
+- Original company Excel files are excluded from the public repository.
+
+---
+
+## 🔮 Future Enhancements
+
+- Improve matching using product categories, units, and pack sizes.
+- Introduce configurable similarity thresholds.
+- Add automatic input file detection.
+- Improve Excel report formatting.
+- Expand automated test coverage.
+- Implement detailed execution logging.
+
+---
+
+## 💬 Feedback & Suggestions
+
+This project is a learning experience, and I'm continuously working to improve my development and problem-solving skills.
+
+I would genuinely appreciate your feedback, suggestions, and recommendations for improving this project.
+
+If you notice any issues or have ideas for better approaches, feel free to:
+
+- Open an issue.
+- Share suggestions for improvement.
+- Recommend new features or enhancements.
+- Contribute to making the project better.
+
+Every suggestion and piece of feedback is valuable and appreciated. Thank you for taking the time to explore my project!
+
+---
